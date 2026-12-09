@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e3e5">
+<title>Michelle’s Bachelorette · Rosemary Beach</title>
+<meta name="claude:search" content="An invitation website for a bachelorette weekend at the beach, opening with a sheer lace banner that unfolds over a mood board of beach photos, with photo prints, a day-by-day sample itinerary, a per-person budget, a rom-com mixtape and the RSVP date. Light pink and blush, with sage, sea glass and lavender with champagne-gold details and a script title.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Caveat:wght@500&family=VT323&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: dreamy, romantic and soft, a '90s rom-com weekend seen through a pearl-and-Monet mood board.
+IDEA: a pinned mood board and a stack of photo prints from a girls' trip.
+PICTURE: a mosaic of real mood-board photos (water, shells, orchids, Monet gardens) with a pearl title card pinned on top.
+COLOUR and TYPE: ivory and pearl ground, sage and sea-glass bands, blush and lavender accents, champagne gold for details; Cormorant + Pinyon Script, Caveat for handwriting.
+LAYOUT: mosaic cover, then each day stacked as its own full-width row, inspo, mixtape, budget ledger, RSVP.
+*/
+:root{color-scheme:light;
+--bg:#fffafa;--ink:#3b3d33;--soft:#62645a;
+--pearl:#fbe9eb;--blush:#f6dadd;--sage:#dfe5d2;--glass:#dce8e4;
+--lav:#e6e1ee;--card:#ffffff;--rule:#dcc3c3;--gold:#a98a4f;--stamp:#f08a3c;
+--display:Cormorant,Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--hand:Caveat,"Bradley Hand",cursive}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light !important}
+*{box-sizing:border-box;min-width:0}
+html,body,*{cursor:url("img/heart-32.png") 16 16,auto}a,a *,button,button *,summary{cursor:url("img/heart-44.png") 22 22,pointer}
+
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+h2{font:clamp(2.2rem,4.4vw,3.25rem)/1.05 var(--display);letter-spacing:-.03em;margin-bottom:.35em}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{width:min(66rem,90%);margin-inline:auto}
+.band{padding-block:clamp(3rem,6vw,6rem)}
+.lede{color:var(--soft);max-width:62ch;text-wrap:pretty}
+.datestamp{font:1.05rem/1 VT323,ui-monospace,monospace;color:var(--stamp);text-shadow:0 0 6px rgba(255,120,40,.5)}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid color-mix(in srgb,var(--rule) 55%,transparent)}
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1.5rem;padding-block:.5rem}
+.brand{font:2rem/1.2 var(--script);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem}
+nav a{font:1.1rem/44px var(--display);text-decoration:none}
+nav a:hover{text-decoration:underline 1px}
+
+/* cover: mood board */
+.cover{padding:clamp(1rem,3vw,3rem) 4%;background:var(--bg)}
+.board{position:relative;max-width:76rem;margin:0 auto}
+.mosaic{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:repeat(2,clamp(10rem,19vw,16rem));gap:clamp(.35rem,.8vw,.7rem)}
+.mosaic img{border-radius:2px}
+.mosaic img:nth-child(1){grid-row:span 2;object-position:45% 68%}.mosaic img:nth-child(4){grid-row:span 2;object-position:30% 50%}.mosaic img:nth-child(2){object-position:50% 40%}.mosaic img:nth-child(6){object-position:50% 45%}
+:root{--lw:34px}
+.board{display:grid;place-items:center}.mosaic{grid-area:1/1;width:100%}
+/* the banner */
+.hang{grid-area:1/1;position:relative;width:min(50rem,84%);height:clamp(15rem,24vw,19.5rem);transform-origin:50% 0;animation:sway 8s ease-in-out 3s infinite}
+.banner{position:absolute;inset:0}
+.fx{animation:open 2.4s cubic-bezier(.3,.7,.2,1) .3s both}.tulle{animation:openT 2.4s cubic-bezier(.3,.7,.2,1) .3s both}
+.fx{position:absolute;inset:0}
+.tulle{position:absolute;inset:calc(var(--lw) * .12);
+ background:
+  var(--sprigs) 0 0/150px 150px,
+  repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 14px,transparent 14px 30px,rgba(255,255,255,.04) 30px 46px),
+  repeating-linear-gradient(60deg,rgba(255,255,255,.08) 0 .6px,transparent .6px 3.5px),
+  repeating-linear-gradient(-60deg,rgba(255,255,255,.08) 0 .6px,transparent .6px 3.5px),
+  linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.08));
+ -webkit-backdrop-filter:blur(3.5px) saturate(.85) brightness(.8);backdrop-filter:blur(3.5px) saturate(.85) brightness(.8);
+ box-shadow:0 12px 34px rgba(60,50,40,.2)}
+.lace{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(50,40,30,.35))}
+.lace.l,.lace.r{top:0;bottom:0;width:var(--lw);background-repeat:repeat-y;background-size:var(--lw) auto}
+.lace.l{left:calc(var(--lw) * -.22)}.lace.r{right:calc(var(--lw) * -.22)}
+.lace.t,.lace.b{left:calc(var(--lw) * .55);right:calc(var(--lw) * .55);height:var(--lw);background-repeat:repeat-x;background-size:auto var(--lw)}
+.lace.t{top:calc(var(--lw) * -.22)}.lace.b{bottom:calc(var(--lw) * -.22)}
+.words{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:calc(var(--lw) + .5rem);text-align:center;color:#fff;text-shadow:0 1px 2px rgba(40,34,28,.55),0 0 18px rgba(40,34,28,.3)}
+.words>*{margin:0;animation:fade 1.4s ease both}
+.welcome{font:500 clamp(.85rem,1.2vw,1.05rem)/1.5 Cormorant,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;animation-delay:1.9s!important}
+h1{font:500 clamp(1.9rem,4vw,3.4rem)/1.15 Cormorant,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;text-wrap:balance;margin-top:.3rem!important;animation-delay:2.2s!important}
+.date{margin-top:.6rem!important;font:500 clamp(.8rem,1.15vw,1rem)/1.5 Cormorant,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;animation-delay:2.6s!important}
+.roll{position:absolute;top:-8px;bottom:-8px;width:18px;border-radius:9px;background:linear-gradient(90deg,#e2d9d0,#fff 45%,#efe8e1 70%,#d9cfc5);box-shadow:0 4px 10px rgba(60,50,40,.28);animation:2.4s cubic-bezier(.3,.7,.2,1) .3s both}
+.roll.a{animation-name:rollL}.roll.b{animation-name:rollR}
+@keyframes open{from{clip-path:inset(-80px 50% -80px 50%)}to{clip-path:inset(-80px -14px -80px -14px)}}
+@keyframes openT{from{clip-path:inset(-80px 50% -80px 50%)}to{clip-path:inset(-80px -21px -80px -21px)}}
+@keyframes rollL{0%{left:calc(50% - 9px);opacity:1}40%{opacity:1}62%{opacity:0}100%{left:-23px;opacity:0}}
+@keyframes rollR{0%{right:calc(50% - 9px);opacity:1}40%{opacity:1}62%{opacity:0}100%{right:-23px;opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(.25deg)}70%{transform:rotate(-.22deg)}}
+
+.invite{max-width:43ch;margin:clamp(1.8rem,3vw,3rem) auto .2rem;text-align:center;text-wrap:pretty;font:clamp(1.4rem,2.35vw,2.1rem)/1.22 var(--display)}
+
+/* weekend */
+.weekend{background:var(--pearl)}
+.days{display:flex;flex-direction:column;gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(1.5rem,3vw,2.5rem)}
+.day{display:grid;grid-template-columns:clamp(12rem,26vw,17rem) minmax(0,1fr);gap:clamp(1.25rem,3.5vw,3rem);align-items:center;padding:clamp(1.1rem,2.4vw,2rem);background:var(--card);border:1px solid var(--rule)}
+.prints{position:relative;aspect-ratio:1.15}
+.print{position:absolute;width:62%;background:#fffdf8;padding:5% 5% 14%;box-shadow:0 3px 9px rgba(60,55,40,.2)}
+.print img{aspect-ratio:1;height:auto}
+.print:first-child{left:0;top:0;transform:rotate(-5deg)}
+.print:last-child{right:0;bottom:0;transform:rotate(4deg)}
+.print .datestamp{position:absolute;right:9%;bottom:17%}
+.when{display:block;font:italic 500 1.05rem/1.4 "EB Garamond",Georgia,serif;letter-spacing:.02em;color:#5f6d4c}
+.day h3{font:clamp(1.9rem,3.2vw,2.75rem)/1.05 var(--display);letter-spacing:-.03em;margin:.3rem 0 1rem}
+.sched{border-top:1px dotted var(--rule)}
+.sched p{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.2rem 1rem;padding:.8rem 0;border-bottom:1px dotted var(--rule)}
+.sched b{font:500 1.3rem/1.35 var(--display);white-space:nowrap;color:var(--gold)}
+
+/* inspo */
+.inspo{background:var(--bg)}
+.inspo ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0;list-style:none}
+.vid{display:grid;grid-template-columns:4.5rem minmax(0,1fr) auto;gap:1rem;align-items:center;height:100%;padding:.45rem .9rem .45rem .45rem;background:var(--card);border:1px solid var(--rule);text-decoration:none}
+.thumb{position:relative;aspect-ratio:4/5;overflow:hidden}
+.thumb i{position:absolute;inset:0;margin:auto;width:1.9rem;height:1.9rem;border:1px solid #fff;border-radius:50%;background:rgba(48,46,38,.55)}
+.thumb i::after{content:"";position:absolute;left:.72rem;top:.55rem;border-block:.38rem solid transparent;border-left:.55rem solid #fff}
+.vid b{display:block;font:400 1.45rem/1.1 var(--display)}
+.vid small{display:block;margin-top:.35rem;color:var(--soft);font-size:.8rem;overflow-wrap:anywhere}
+.vid:hover{border-color:var(--gold)}.vid:hover b{text-decoration:underline 1px}
+
+/* mixtape */
+.mix{background:var(--pearl)}
+.tape{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+.cassette{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(60,55,70,.2))}
+.jcard{background:var(--card);border:1px solid var(--rule);padding:clamp(1rem,2.5vw,2rem)}
+.songs{list-style:none;padding:0;margin-top:.5rem}
+.songs li{border-bottom:1px dotted var(--rule)}
+.songs a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;align-items:center;padding:.65rem 0;text-decoration:none;min-height:44px}
+.songs strong{font:500 1.3rem/1.2 var(--display)}
+.songs small{grid-column:1;color:var(--soft);font-size:.85rem}
+.songs .go{grid-row:1/3;grid-column:2;font-size:.9rem;border:1px solid var(--rule);border-radius:99px;padding:.3rem .8rem;white-space:nowrap}
+.songs a:hover .go{background:var(--ink);color:var(--bg)}
+.note{margin-top:.8rem;font-size:.85rem;color:var(--soft)}
+.collab{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem}
+.collab p{flex:1 1 16rem;margin:0}
+.collab b{font:500 1.35rem/1.2 var(--display);display:block}
+.addbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.3rem;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font:500 1.05rem/1 var(--display);letter-spacing:.03em;white-space:nowrap}
+.addbtn:hover{background:var(--gold)}
+
+/* budget */
+.budget-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.houses{margin-top:1.8rem}
+.trio{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr);grid-template-rows:1fr 1fr;height:clamp(14rem,24vw,21rem);gap:.5rem}
+.trio img:first-child{grid-row:span 2;border-radius:48% 48% 2px 2px/26% 26% 2px 2px}
+.houses figcaption{font:italic 1.05rem/1.3 var(--display);text-align:center;padding-top:.6rem}
+.ledger{background:var(--pearl);border:1px solid var(--rule);outline:1px solid var(--gold);outline-offset:-7px;padding:clamp(1.3rem,3.4vw,3.2rem)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.row dt,.price{font:clamp(1.35rem,2.2vw,2rem)/1.1 var(--display)}
+.price{white-space:nowrap;font-variant-numeric:lining-nums}
+.desc{grid-column:1/-1;font-size:.9rem;color:var(--soft)}
+
+/* rsvp */
+.rsvp{background:var(--pearl)}
+.rsvp-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.pill{overflow:hidden;border-radius:999px;aspect-ratio:2/1}
+.rsvp p{max-width:38ch}
+.signoff{font:clamp(2rem,3.5vw,3rem)/1.3 var(--script);margin-top:.6rem;color:var(--gold)}
+footer{display:flex;justify-content:center;padding:1.5rem 0 2.2rem;border-top:1px solid var(--rule)}
+
+@media (max-width:900px){.inspo ul{grid-template-columns:1fr}}
+@media (max-width:740px){
+ .budget-grid,.rsvp-in,.tape{grid-template-columns:minmax(0,1fr)}
+ .rsvp-in{text-align:center;justify-items:center}
+ .cassette{max-width:22rem;margin-inline:auto}
+}
+@media (max-width:600px){
+ .mast{justify-content:center}nav{justify-content:center;gap:0 1rem}
+ .mosaic{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,44vw)}
+ .day{grid-template-columns:minmax(0,1fr)}
+ .prints{width:min(17rem,85%);margin-inline:auto}
+ .sched p{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .print{transition:transform .35s ease}
+ .day:hover .print:first-child{transform:rotate(-8deg) translate(-4px,-4px)}
+ .day:hover .print:last-child{transform:rotate(7deg) translate(4px,4px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:600px){
+ :root{--lw:24px}
+ .hang{width:94%;height:auto;min-height:14rem}
+ .fx{position:relative}.words{position:relative;padding:calc(var(--lw) + .3rem) calc(var(--lw) * .9)}
+}
+@media (prefers-reduced-motion:reduce){
+ .tulle,.fx,.roll,.words>*,.hang{animation:none!important}.roll{display:none}
+}
+.signoff .from{display:block;font-size:.55em;letter-spacing:.02em;margin-top:-.2em;opacity:.85}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap mast">
+ <a class="brand" href="#top">Michelle’s Bach</a>
+ <nav aria-label="Sections"><a href="#weekend">The weekend</a><a href="#mixtape">Mixtape</a><a href="#budget">Budget</a><a href="#rsvp">RSVP</a></nav>
+</div></header>
+
+<main>
+<section class="cover" aria-labelledby="t">
+ <div class="board">
+  <div class="mosaic" aria-hidden="true">
+   <img src="img/picnic.jpg" alt=""><img src="img/umbrellas.jpg" alt=""><img src="img/pinktable.jpg" alt=""><img src="img/pool.jpg" alt="">
+   <img src="img/shellglasses.jpg" alt=""><img src="img/bikinis.jpg" alt="">
+  </div>
+  <div class="hang" id="hang">
+   <div class="banner">
+    <div class="tulle"></div>
+    <div class="fx">
+    <div class="lace t" aria-hidden="true"></div><div class="lace b" aria-hidden="true"></div><div class="lace l" aria-hidden="true"></div><div class="lace r" aria-hidden="true"></div>
+    <div class="words">
+     <p class="welcome">Welcome to</p>
+     <h1 id="t">Michelle’s Bachelorette</h1>
+     <p class="date">April 8–11, 2027 · Rosemary Beach, FL</p>
+    </div>
+    </div>
+   </div>
+   <div class="roll a" aria-hidden="true"></div><div class="roll b" aria-hidden="true"></div>
+  </div>
+ </div>
+ <p class="invite">Michelle’s getting married in May, and she’d love to celebrate with you! Join us for a girls’ weekend in Rosemary Beach, Florida.</p>
+</section>
+
+<section class="weekend band" id="weekend" aria-labelledby="weekend-title">
+ <div class="wrap">
+  <h2 id="weekend-title">What the weekend could look like</h2>
+  <p class="lede">Here’s a rough idea of what the weekend could look like! Nothing’s booked yet. We’ll share more once we have a headcount and as the weekend gets closer.</p>
+  <div class="days" id="days"></div>
+ </div>
+</section>
+
+<section class="inspo band" aria-labelledby="inspo-title">
+ <div class="wrap">
+  <h2 id="inspo-title">More weekend inspo</h2>
+  <ul id="inspo"></ul>
+ </div>
+</section>
+
+<section class="mix band" id="mixtape" aria-labelledby="mix-title">
+ <div class="wrap tape">
+  <svg class="cassette" viewBox="0 0 340 220" role="img" aria-label="A yellow cassette tape labelled Michelle’s Bach mix">
+   <rect x="3" y="3" width="334" height="214" rx="12" fill="#2b2a28"/>
+   <rect x="8" y="8" width="324" height="204" rx="9" fill="#dedad6"/>
+   <path d="M26 26h288v136H26Z" fill="#c9c4bf"/>
+   <path d="M30 30h282v128H30Z" fill="#faf0c8"/>
+   <path d="M88 32v116" stroke="#2b2a28" stroke-width="1.6"/>
+   <g font-family="Cormorant,Georgia,serif" fill="#2b2a28" text-anchor="middle">
+    <text x="59" y="50" font-size="10" letter-spacing="1">MB 2027</text>
+    <text x="59" y="98" font-size="22" font-family="Pinyon Script,cursive">M</text>
+    <text x="59" y="112" font-size="7" letter-spacing="1">bach tapes</text>
+    <text x="59" y="138" font-size="7.5" letter-spacing=".5">ROSEMARY</text>
+    <text x="59" y="147" font-size="7.5" letter-spacing=".5">BEACH, FL</text>
+   </g>
+   <text x="98" y="64" font-family="Pinyon Script,cursive" font-size="27" fill="#2b2a28">Michelle’s Bach mix</text>
+   <text x="99" y="80" font-family="Cormorant,Georgia,serif" font-size="9" letter-spacing="1.2" fill="#2b2a28">ROM-COM CLASSICS · APRIL 8–11, 2027</text>
+   <path d="M250 98h62v34h-62Z" fill="#2b2a28"/>
+   <text x="290" y="125" font-family="Cormorant,Georgia,serif" font-weight="500" font-size="26" fill="#faf0c8" text-anchor="middle">A</text>
+   <rect x="96" y="92" width="158" height="44" rx="22" fill="#dedad6" stroke="#c9c4bf"/>
+   <circle cx="120" cy="114" r="15" fill="#2b2a28"/><circle cx="230" cy="114" r="15" fill="#2b2a28"/>
+   <g fill="#dedad6"><circle cx="120" cy="114" r="5"/><circle cx="230" cy="114" r="5"/></g>
+   <rect x="146" y="102" width="58" height="18" fill="#2b2a28"/>
+   <path d="M150 124v5M158 124v3M166 124v5M174 124v3M182 124v5M190 124v3M198 124v5" stroke="#b8b2ac" stroke-width="1"/>
+   <path d="M70 212l16-40h168l16 40" fill="#e7e4e0" stroke="#c9c4bf" stroke-width="1.5"/>
+   <g fill="#2b2a28"><circle cx="104" cy="196" r="6"/><circle cx="236" cy="196" r="6"/><rect x="128" y="188" width="10" height="10" rx="3"/><rect x="202" y="188" width="10" height="10" rx="3"/></g>
+   <rect x="164" y="180" width="12" height="12" fill="#d3cfca" stroke="#c9c4bf"/>
+  </svg>
+  <div class="jcard">
+   <h2 id="mix-title">The weekend soundtrack</h2>
+   <p class="lede">Rom-com classics, a little ABBA and some Taylor Swift. Tap a song to play it.</p>
+   <ul class="songs" id="songs"></ul>
+   <p class="note">Songs open in Spotify.</p>
+   <div class="collab"><p><b>Help us curate the weekend playlist!</b> Add Michelle’s favorite songs (and yours) to our shared Spotify playlist.</p><a class="addbtn" href="https://open.spotify.com/playlist/3oP2M8dggO1DFEA7ojTo0Q?si=626123b5e82e45ab&amp;pt=9b25f5bf0eaf0671eb50015c5c163a93" target="_blank" rel="noopener">Add songs on Spotify ↗</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="budget" aria-labelledby="budget-title">
+ <div class="wrap budget-grid">
+  <div>
+   <h2 id="budget-title">A rough weekend budget</h2>
+   <p class="lede">To help you plan for the weekend, here’s what things might cost per person, depending on what we decide to do together.</p>
+   <figure class="houses"><div class="trio"><img src="img/picnic.jpg" alt="Friends at a sunset picnic on the beach under fringed umbrellas" style="object-position:50% 70%"><img src="img/tablescape.jpg" alt="A candlelit beach table with coral and shells"><img src="img/beachwalk.jpg" alt="A dune walkover onto a white-sand beach" style="object-position:50% 75%"></div></figure>
+  </div>
+  <div class="ledger"><dl id="ledger"></dl></div>
+ </div>
+</section>
+
+<section class="rsvp band" id="rsvp" aria-labelledby="rsvp-title">
+ <div class="wrap rsvp-in">
+  <figure class="pill"><img src="img/yacht.jpg" alt="Friends lounging on the bow of a white yacht over blue water" style="object-position:60% 50%"></figure>
+  <div>
+   <h2 id="rsvp-title">Are you in?</h2>
+   <p>Please let us know by <strong><time datetime="2026-12-31">December 31st, 2026</time></strong> if you’re in! We’ll finalize plans after that.</p>
+   <p>Message me at <a href="sms:+15618667966">(561) 866-7966</a> if you have any questions!</p>
+   <p>So excited!</p>
+   <p class="signoff"><small class="from">– Madi</small></p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top">Michelle’s Bach</a></footer>
+
+<script>
+{
+// lace banner
+// Lace edging tile, 64 wide by 72 long, drawn with its scalloped, eyelash-fringed outer edge on the left.
+const W=64,H=72;
+const bez=(p,t)=>{const u=1-t;return[u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0],u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1]]};
+const outerA=[[34,0],[14,6],[5,22],[7,36]],outerB=[[7,36],[5,50],[14,66],[34,72]];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let fringe='',picots='';
+for(const seg of[outerA,outerB])for(let i=0;i<=22;i++){
+ const t=i/22,[x,y]=bez(seg,t),[x2,y2]=bez(seg,Math.min(1,t+.01)),dx=x2-x,dy=y2-y,len=Math.hypot(dx,dy)||1;
+ let nx=dy/len,ny=-dx/len;if(seg===outerB){nx=dy/len;ny=-dx/len}
+ if(nx>0){nx=-nx;ny=-ny}
+ const L=3+rnd()*5,a=(rnd()-.5)*.5,cx=nx*Math.cos(a)-ny*Math.sin(a),cy=nx*Math.sin(a)+ny*Math.cos(a);
+ fringe+=`M${x.toFixed(1)} ${y.toFixed(1)}l${(cx*L).toFixed(1)} ${(cy*L).toFixed(1)}`;
+ if(i%3==1){const [px,py]=bez(seg.map(([a,b])=>[a+4.5,b]),t);picots+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r=".9"/>`}
+}
+const petal=(cx,cy,r,ang)=>{const a=ang*Math.PI/180,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r,q=(ang+90)*Math.PI/180,s=r*.75;
+ return `M${cx} ${cy}Q${(x+Math.cos(q)*s).toFixed(1)} ${(y+Math.sin(q)*s).toFixed(1)} ${(cx+Math.cos(a)*r*1.5).toFixed(1)} ${(cy+Math.sin(a)*r*1.5).toFixed(1)}Q${(x-Math.cos(q)*s).toFixed(1)} ${(y-Math.sin(q)*s).toFixed(1)} ${cx} ${cy}Z`};
+const flower=(cx,cy,r,rot)=>[0,72,144,216,288].map(d=>petal(cx,cy,r,d+rot)).join('');
+const leaf=(x,y,l,ang)=>`<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 0C${l*.3} -${l*.28} ${l*.75} -${l*.25} ${l} 0 ${l*.75} ${l*.25} ${l*.3} ${l*.28} 0 0Z"/><path d="M1 0H${l*.85}" stroke-width=".5"/></g>`;
+const tile=`<defs><pattern id="n" width="3.4" height="3" patternUnits="userSpaceOnUse"><path d="M0 1.5 1.7 0 3.4 1.5 1.7 3Z" fill="none" stroke="#fff" stroke-width=".35"/></pattern></defs>
+<path d="M34 0C14 6 5 22 7 36 5 50 14 66 34 72H60Q54 63 60 54T60 36 60 18 60 0Z" fill="url(#n)" opacity=".75"/>
+<path d="M34 0C14 6 5 22 7 36 5 50 14 66 34 72H60Q54 63 60 54T60 36 60 18 60 0Z" fill="#fff" opacity=".14"/>
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+ <path d="${fringe}" stroke-width=".55" opacity=".95"/>
+ <path d="M34 0C14 6 5 22 7 36 5 50 14 66 34 72" stroke-width="1.6"/>
+ <path d="M38 0C20 8 12 23 13 36 12 49 20 64 38 72" stroke-width=".9"/>
+ <path d="M60 0Q54 9 60 18T60 36 60 54 60 72" stroke-width="1.1"/>
+ <path d="M56 3c-6 0-9 4-7 8s7 3 6-1-5-3-5 0M56 69c-6 0-9-4-7-8s7-3 6 1-5 3-5 0" stroke-width=".9"/>
+ <path d="M20 14c6 3 10 8 11 14M20 58c6-3 10-8 11-14" stroke-width=".8"/>
+</g>
+<g fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="1"><path d="${flower(31,36,5.2,-18)}"/></g>
+<g fill="none" stroke="#fff" stroke-width=".6"><path d="${flower(31,36,3.2,18)}"/></g>
+<circle cx="31" cy="36" r="2" fill="none" stroke="#fff" stroke-width="1"/><circle cx="31" cy="36" r=".9" fill="#fff"/>
+<g fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width=".8">${leaf(42,22,10,-40)}${leaf(42,50,10,40)}${leaf(22,9,7,-10)}${leaf(22,63,7,10)}</g>
+<g fill="#fff" fill-opacity=".45" stroke="#fff" stroke-width=".8"><path d="${flower(47,36,2.4,0)}"/></g>
+<g fill="#fff">${picots}<circle cx="47" cy="36" r=".8"/><circle cx="52" cy="28" r=".6"/><circle cx="52" cy="44" r=".6"/><circle cx="16" cy="36" r=".7"/><circle cx="25" cy="27" r=".6"/><circle cx="25" cy="45" r=".6"/></g>`;
+const url=(vb,tf,body)=>'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"><g transform="${tf}">${body}</g></svg>`)+'")';
+const set=(c,u)=>document.querySelector('.lace.'+c).style.backgroundImage=u;
+set('l',url(`0 0 ${W} ${H}`,'',tile));
+set('r',url(`0 0 ${W} ${H}`,`translate(${W} 0) scale(-1 1)`,tile));
+set('t',url(`0 0 ${H} ${W}`,`translate(${H} 0) rotate(90)`,tile));
+set('b',url(`0 0 ${H} ${W}`,`translate(0 ${W}) rotate(-90)`,tile));
+// scattered embroidered sprigs on the tulle body
+const sprigs=`<g fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".55" stroke-width=".7">
+<path d="M30 40q10 8 14 22" fill="none"/>${leaf(36,46,8,-70)}${leaf(40,54,7,20)}<path d="${flower(30,40,2.6,10)}"/>
+<path d="M110 105q-8 6-10 18" fill="none"/>${leaf(105,110,7,200)}<path d="${flower(110,105,2.2,30)}"/></g>
+<g fill="#fff" fill-opacity=".5"><circle cx="80" cy="20" r="1"/><circle cx="20" cy="110" r="1"/><circle cx="130" cy="60" r=".8"/><circle cx="70" cy="130" r=".8"/></g>`;
+document.querySelector('.tulle').style.setProperty('--sprigs',url('0 0 150 150','',sprigs));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=[
+ {d:'2027-04-08',when:'Thursday · April 8',stamp:'’27 4 8',img:[['bikinis','Bikinis and a pink bag on a line by the sea'],['limes','Lime wedges around a scallop shell of salt']],title:'Arrivals & a night in',
+  s:[['Afternoon','Everyone arrives and settles in as flights get in.'],['Evening','A chill night in: we cook dinner together at the house, with wine and music on.'],['Night','Spa night in robes, with face masks, nail painting and a rom-com on.']]},
+ {d:'2027-04-09',when:'Friday · April 9',stamp:'’27 4 9',img:[['umbrellas','Sage and pink fringed beach umbrellas'],['sunbathers','Friends sunbathing on towels with cocktails']],title:'A walk through town & brunch',
+  s:[['Morning','Walk into Rosemary Beach, explore the shops around Barrett Square, then find a spot for brunch together.'],['Afternoon','Beach or pool time, with an optional group beach yoga class if we’re up for it.'],['Night','A sunset picnic on the beach, then drinks in town.']]},
+ {d:'2027-04-10',when:'Saturday · April 10',stamp:'’27 4 10',img:[['pinktable','A pink shell table set beside the water'],['sailboats','White sailboats on a calm sea at golden hour']],title:'Out on the water',
+  s:[['Morning','A beach bike ride along 30A to Alys Beach for coffee and breakfast.'],['Afternoon','A private boat outing with lunch on board, or an afternoon by the pool.'],['Night','Dinner out, then a night out together.']]},
+ {d:'2027-04-11',when:'Sunday · April 11',stamp:'’27 4 11',img:[['beachwalk','A dune walkover onto a white-sand beach at sunset'],['coffee','Coffee, a croissant and roses on a café table']],title:'Coffee & goodbyes',
+  s:[['Morning','Coffee and breakfast together before checkout.'],['Afternoon','One last beach walk for anyone with a later flight.']]}
+];
+document.getElementById('days').innerHTML=days.map(x=>`<article class="day">
+ <div class="prints">${x.img.map(([f,a],i)=>`<figure class="print"><img src="img/${f}.jpg" alt="${esc(a)}" loading="lazy"></figure>`).join('')}</div>
+ <div><time class="when" datetime="${x.d}">${esc(x.when)}</time><h3>${esc(x.title)}</h3>
+ <div class="sched">${x.s.map(([t,v])=>`<p><b>${esc(t)}</b><span>${esc(v)}</span></p>`).join('')}</div></div>
+</article>`).join('');
+
+const inspo=[
+ ['A Rosemary Beach bachelorette','@hannahjane.oconnor','https://www.tiktok.com/t/ZPNU5nheL/','tablescape'],
+ ['A day in Seaside & Grayton','@aubreemaymurphy','https://www.tiktok.com/t/ZTPG7HUtC/','beachwalk'],
+ ['A 30A bach weekend itinerary','@spinnycullen','https://www.tiktok.com/t/ZTPG7wuGa/','shellglasses']
+];
+document.getElementById('inspo').innerHTML=inspo.map(([t,h,u,a])=>`<li><a class="vid" href="${esc(u)}" target="_blank" rel="noopener">
+ <span class="thumb" aria-hidden="true"><img src="img/${a}.jpg" alt=""><i></i></span>
+ <span><b>${esc(t)}</b><small>${esc(h)}</small></span><span aria-hidden="true">↗</span></a></li>`).join('');
+
+const songs=[
+ ['Kiss Me','Sixpence None the Richer','She’s All That, 1999'],
+ ['You’re So Vain','Carly Simon','How to Lose a Guy in 10 Days, 2003'],
+ ['Mamma Mia','ABBA','Mamma Mia!, 2008'],
+ ['Dancing Queen','ABBA','Mamma Mia!, 2008'],
+ ['Love Story','Taylor Swift','Fearless, 2008'],
+ ['You Belong With Me','Taylor Swift','Fearless, 2008'],
+ ['Paper Rings','Taylor Swift','Lover, 2019']
+];
+document.getElementById('songs').innerHTML=songs.map(([s,a,f])=>`<li><a href="https://open.spotify.com/search/${encodeURIComponent(s+' '+a)}" target="_blank" rel="noopener">
+ <strong>${esc(s)}</strong><small>${esc(a)} · ${esc(f)}</small><span class="go">Play ↗</span></a></li>`).join('');
+
+const ledger=[
+ ['Round-trip flights','$400–$600',['Panama City (ECP) is the closest airport to Rosemary Beach. Destin–Fort Walton Beach (VPS) is another option.']],
+ ['House for three nights','About $300',['Rosemary Beach has lots of big beach houses on Airbnb. Once we have a headcount, we’ll find one that fits our group and budget.','One example sleeps 14 and costs around $4K for the stay. Split 14 ways, that’s roughly $300 each for all three nights.']],
+ ['Activities','$225–$350',['A group beach yoga class (about $30 each), beach cruiser bikes delivered to the house (about $25 a day, or $55–$60 for three days), a styled sunset beach picnic (about $50–$75 each for the setup, plus food), and a four-hour private boat day (about $100–$175 each, including the captain and tip).','Estimates assume about 12 of us. The total goes down if we skip the boat or go simpler on the picnic.']],
+ ['Food & drinks','About $200',['Breakfasts, lunches, drinks, and dinners out. Includes groceries for cooking together and spa night supplies on Thursday.']]
+];
+document.getElementById('ledger').innerHTML=ledger.map(([t,p,d])=>`<div class="row"><dt>${esc(t)}</dt><dd class="price">${esc(p)}</dd>${d.map(x=>`<dd class="desc">${esc(x)}</dd>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>
