@@ -90,7 +90,7 @@ h1{font:500 clamp(1.9rem,4vw,3.4rem)/1.15 Cormorant,Georgia,serif;letter-spacing
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(.25deg)}70%{transform:rotate(-.22deg)}}
 
-.invite{max-width:43ch;margin:clamp(1.8rem,3vw,3rem) auto .2rem;text-align:center;text-wrap:pretty;font:clamp(1.4rem,2.35vw,2.1rem)/1.22 var(--display)}
+.invite{max-width:min(100%,58ch);margin:clamp(1.8rem,3vw,3rem) auto .2rem;text-align:center;text-wrap:pretty;font:clamp(1.4rem,2.35vw,2.1rem)/1.22 var(--display)}
 
 /* weekend */
 .weekend{background:var(--pearl)}
@@ -186,6 +186,7 @@ footer{display:flex;justify-content:center;padding:1.5rem 0 2.2rem;border-top:1p
  .tulle,.fx,.roll,.words>*,.hang{animation:none!important}.roll{display:none}
 }
 .signoff .from{display:block;font-size:.55em;letter-spacing:.02em;margin-top:-.2em;opacity:.85}
+@media (max-width:760px){br.wide{display:none}}
 </style>
 </head>
 <body id="top">
@@ -216,13 +217,13 @@ footer{display:flex;justify-content:center;padding:1.5rem 0 2.2rem;border-top:1p
    <div class="roll a" aria-hidden="true"></div><div class="roll b" aria-hidden="true"></div>
   </div>
  </div>
- <p class="invite">Michelle’s getting married in May, and she’d love to celebrate with you! Join us for a girls’ weekend in Rosemary Beach, Florida.</p>
+ <p class="invite">Michelle’s getting married in May, and she’d love to celebrate with you!<br class="wide"> Join us for a girls’ weekend in Rosemary Beach, Florida.</p>
 </section>
 
 <section class="weekend band" id="weekend" aria-labelledby="weekend-title">
  <div class="wrap">
   <h2 id="weekend-title">What the weekend could look like</h2>
-  <p class="lede">Here’s a rough idea of what the weekend could look like! Nothing’s booked yet. We’ll share more once we have a headcount and as the weekend gets closer.</p>
+  <p class="lede">Here’s a rough idea of what the weekend could look like! The beach house is booked! We’ll share more once we have a headcount and as the weekend gets closer.</p>
   <div class="days" id="days"></div>
  </div>
 </section>
