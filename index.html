@@ -422,9 +422,9 @@ document.getElementById('songs').innerHTML=songs.map(([s,a,f])=>`<li><a href="ht
 
 const ledger=[
  ['Round-trip flights','$400–$600',['Panama City (ECP) is the closest airport to Rosemary Beach. Destin–Fort Walton Beach (VPS) is another option.']],
- ['House for three nights','$295–$400',['Renting a big beach house in Rosemary Beach costs about $4K for the three nights. The individual split depends on how many people RSVP.']],
- ['Activities','$160–$245',['A reserved beach setup for Thursday’s welcome party (about $10–$20 each), a group beach yoga class (about $20–$30 each), beach cruiser bikes delivered to the house (about $25 a day, or $55–$60 for three days), a styled sunset beach picnic (about $40–$60 each for the setup, plus food), and a private boat day (about $70 each).','Estimates assume 10 to 14 of us. The total goes down if we skip something or keep it simple.']],
- ['Food & drinks','About $200',['Breakfasts, lunches, drinks, and dinners out. Includes groceries for cooking together and spa night supplies.']]
+ ['House for three nights','$255–$400',['We want to rent a big beach house in Rosemary Beach for three nights, with the total cost depending on our group size. We’ll find the best fit for everyone and aim to keep the per-person split within the listed range.']],
+ ['Activities','$150–$250',['Some options we can choose from: A group beach yoga class (about $30–$50 each), beach cruiser bikes delivered to the house (about $25 a day, or $55–$60 for three days), a styled sunset beach picnic (about $40–$60 each for the setup, plus food), and a private boat day (about $70 each).','Estimates assume 10 to 14 of us. The total goes down if we skip something or keep it simple.']],
+ ['Food & drinks','About $200',['Breakfasts, lunches, drinks, and dinners out.']]
 ];
 document.getElementById('ledger').innerHTML=ledger.map(([t,p,d])=>`<div class="row"><dt>${esc(t)}</dt><dd class="price">${esc(p)}</dd>${d.map(x=>`<dd class="desc">${esc(x)}</dd>`).join('')}</div>`).join('');
 }
