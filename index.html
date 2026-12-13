@@ -205,6 +205,7 @@ footer{display:flex;justify-content:center;padding:1.5rem 0 2.2rem;border-top:1p
 }
 .signoff .from{display:block;font-size:.55em;letter-spacing:.02em;margin-top:-.2em;opacity:.85}
 @media (max-width:760px){br.wide{display:none}}
+.budget .note,#budget .note{margin:0 0 .8rem;font-style:normal;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.55rem .9rem;max-width:62ch}
 </style>
 </head>
 <body id="top">
@@ -296,6 +297,7 @@ footer{display:flex;justify-content:center;padding:1.5rem 0 2.2rem;border-top:1p
  <div class="wrap budget-grid">
   <div>
    <h2 id="budget-title">A rough weekend budget</h2>
+   <p class="note">These are all hypothetical costs. They’ll vary, but this gives you a sense of things.</p>
    <p class="lede">To help you plan for the weekend, here’s what things might cost per person, depending on what we decide to do together.</p>
    <figure class="houses"><div class="trio"><img src="img/picnic.jpg" alt="Friends at a sunset picnic on the beach under fringed umbrellas" style="object-position:50% 70%"><img src="img/tablescape.jpg" alt="A candlelit beach table with coral and shells"><img src="img/beachwalk.jpg" alt="A dune walkover onto a white-sand beach" style="object-position:50% 75%"></div></figure>
   </div>
@@ -420,8 +422,8 @@ document.getElementById('songs').innerHTML=songs.map(([s,a,f])=>`<li><a href="ht
 
 const ledger=[
  ['Round-trip flights','$400–$600',['Panama City (ECP) is the closest airport to Rosemary Beach. Destin–Fort Walton Beach (VPS) is another option.']],
- ['House for three nights','About $400',['A big beach house in Rosemary Beach costs around $4K for the three nights. Split 10 ways, that’s roughly $400 each.']],
- ['Activities','$250–$400',['A group beach yoga class (about $30 each), beach cruiser bikes delivered to the house (about $25 a day, or $55–$60 for three days), a styled sunset beach picnic (about $60–$90 each for the setup, plus food), and a four-hour private boat day (about $120–$210 each, including the captain and tip).','Estimates assume about 10 of us. The total goes down if we skip the boat or go simpler on the picnic.']],
+ ['House for three nights','$295–$400',['A big beach house in Rosemary Beach costs around $4,100 for the three nights. Split 14 ways, that’s about $295 each, and closer to $400 each if there are 10 of us.']],
+ ['Activities','$150–$225',['A group beach yoga class (about $20–$30 each), beach cruiser bikes delivered to the house (about $25 a day, or $55–$60 for three days), a styled sunset beach picnic (about $40–$60 each for the setup, plus food), and a private boat day (about $70 each).','Estimates assume 10 to 14 of us. The total goes down if we skip something or keep it simple.']],
  ['Food & drinks','About $200',['Breakfasts, lunches, drinks, and dinners out. Includes groceries for cooking together and spa night supplies on Thursday.']]
 ];
 document.getElementById('ledger').innerHTML=ledger.map(([t,p,d])=>`<div class="row"><dt>${esc(t)}</dt><dd class="price">${esc(p)}</dd>${d.map(x=>`<dd class="desc">${esc(x)}</dd>`).join('')}</div>`).join('');
