@@ -384,12 +384,12 @@ document.querySelector('.tulle').style.setProperty('--sprigs',url('0 0 150 150',
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const days=[
- {d:'2027-04-08',when:'Thursday · April 8',stamp:'’27 4 8',img:[['bikinis','Bikinis and a pink bag on a line by the sea'],['limes','Lime wedges around a scallop shell of salt']],title:'Arrivals & a night in',
-  s:[['Afternoon','Everyone arrives and settles in as flights get in.'],['Evening','A chill night in: we cook dinner together at the house, with wine and music on.'],['Night','Spa night in robes, with face masks, nail painting and a rom-com on.']]},
- {d:'2027-04-09',when:'Friday · April 9',stamp:'’27 4 9',img:[['umbrellas','Sage and pink fringed beach umbrellas'],['sunbathers','Friends sunbathing on towels with cocktails']],title:'A walk through town & brunch',
-  s:[['Morning','Walk into Rosemary Beach, explore the shops around Barrett Square, then find a spot for brunch together.'],['Afternoon','Beach or pool time, with an optional group beach yoga class if we’re up for it.'],['Night','A sunset picnic on the beach, then drinks in town.']]},
- {d:'2027-04-10',when:'Saturday · April 10',stamp:'’27 4 10',img:[['pinktable','A pink shell table set beside the water'],['sailboats','White sailboats on a calm sea at golden hour']],title:'Out on the water',
-  s:[['Morning','A beach bike ride along 30A to Alys Beach for coffee and breakfast.'],['Afternoon','A private boat outing with lunch on board, or an afternoon by the pool.'],['Night','Dinner out, then a night out together.']]},
+ {d:'2027-04-08',when:'Thursday · April 8',stamp:'’27 4 8',img:[['picnic','A styled sunset picnic on the beach'],['limes','Lime wedges around a scallop shell of salt']],title:'Arrivals & a sunset picnic',
+  s:[['Afternoon','Everyone arrives and settles in, with beach time for whoever gets in early.'],['Evening','A styled sunset picnic on the beach to kick off the weekend.'],['Night','Spa night back at the house in robes, with face masks, nail painting and a rom-com on.']]},
+ {d:'2027-04-09',when:'Friday · April 9',stamp:'’27 4 9',img:[['pinktable','A pink shell table set beside the water'],['sailboats','White sailboats on a calm sea at golden hour']],title:'Out on the water',
+  s:[['Morning','A group beach yoga class, then brunch in Rosemary Beach.'],['Afternoon','A private boat day on the water, with drinks and lunch on board.'],['Night','We cook dinner together at the house, then head out for drinks in town.']]},
+ {d:'2027-04-10',when:'Saturday · April 10',stamp:'’27 4 10',img:[['umbrellas','Sage and pink fringed beach umbrellas'],['sunbathers','Friends sunbathing on towels with cocktails']],title:'Bikes, beach & a big night out',
+  s:[['Morning','A beach bike ride along 30A to Alys Beach for coffee and breakfast.'],['Afternoon','Beach or pool time, and a wander through the shops around Barrett Square.'],['Night','Dressed up for dinner out, then a big night out together.']]},
  {d:'2027-04-11',when:'Sunday · April 11',stamp:'’27 4 11',img:[['beachwalk','A dune walkover onto a white-sand beach at sunset'],['coffee','Coffee, a croissant and roses on a café table']],title:'Coffee & goodbyes',
   s:[['Morning','Coffee and breakfast together before checkout.'],['Afternoon','One last beach walk for anyone with a later flight.']]}
 ];
@@ -424,7 +424,7 @@ const ledger=[
  ['Round-trip flights','$400–$600',['Panama City (ECP) is the closest airport to Rosemary Beach. Destin–Fort Walton Beach (VPS) is another option.']],
  ['House for three nights','$295–$400',['Renting a big beach house in Rosemary Beach costs about $4K for the three nights. The individual split depends on how many people RSVP.']],
  ['Activities','$150–$225',['A group beach yoga class (about $20–$30 each), beach cruiser bikes delivered to the house (about $25 a day, or $55–$60 for three days), a styled sunset beach picnic (about $40–$60 each for the setup, plus food), and a private boat day (about $70 each).','Estimates assume 10 to 14 of us. The total goes down if we skip something or keep it simple.']],
- ['Food & drinks','About $200',['Breakfasts, lunches, drinks, and dinners out. Includes groceries for cooking together and spa night supplies on Thursday.']]
+ ['Food & drinks','About $200',['Breakfasts, lunches, drinks, and dinners out. Includes groceries for cooking together and spa night supplies.']]
 ];
 document.getElementById('ledger').innerHTML=ledger.map(([t,p,d])=>`<div class="row"><dt>${esc(t)}</dt><dd class="price">${esc(p)}</dd>${d.map(x=>`<dd class="desc">${esc(x)}</dd>`).join('')}</div>`).join('');
 }
